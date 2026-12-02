@@ -1,0 +1,234 @@
+:root {
+    --biru-chelsea: #034694;
+    --navy-gelap: #06122b;
+    --navy-kartu: #0a2150;
+    --emas: #dba111;
+}
+/* :root = elemen paling atas halaman. 
+variabel ditulis diawali dua strip (--)
+Dipakai nanti lewat var(--nama), jadi warna cukup diatur di satu tempat. */
+
+*,*::before, *::after {
+    box-sizing: border-box;
+}
+/* padding dan border ikut dihitung ke dalam lebar elemen, 
+supaya elemen berlebar 100% tidak meluber keluar. */
+
+body {
+    background-color: var(--navy-gelap); /* warna latar halaman menjadi navy gelap */
+    color: #ffffff; /* warna teks menjadi putih */
+    font-family: Arial, sans-serif; /* jenis huruf, cadangannya adalah sans-serif */
+    line-height: 1.6; /* jarak antar baris biar enak di pandang */
+    max-width: 800px; /* konten tidak melebar lebih dari 800px */
+    margin: 0 auto; /* kiri-kanan otomatis, jadi konten ke tengah */
+    padding: 20px; /* ruang di dalam body */
+}
+
+/* ==== header dan nav ==== */
+header {
+    background-color: var(--biru-chelsea); /* biru chelsea kita ambil dari variabel */
+    padding: 24px; /* ruang di dalam header */
+    text-align: center; /* nama dan menu rata tengah */
+    border-radius: 12px; /* sudut menjadi bulat */
+}
+
+nav a {
+    color: var(--emas); /* link akan berwarna emas */
+    text-decoration: none; /* akan menghilangkan garis bawah */
+    font-weight: bold; 
+    margin: 0 12px; /* jarak kiri-kanan antar link */
+}
+
+nav a:hover {
+    color: #ffffff; /* saat kursor di atas link akan menjadi warna putih */
+}
+/* ==== kartu ==== */
+.kartu {
+    background-color: var(--navy-kartu); /* latar kartu akan menjadi warna navy */
+    padding: 20px; /* napas di dalam kartu */
+    margin: 20px 0; /* jarak antar kartu */
+    border: 2px solid var(--emas); /* tebal, jenis garis, dan warna */
+    border-radius: 12px; /* sudut membulat */
+}
+.kartu h2 {
+    color: var(--emas);
+    margin-top: 0;
+}
+/* ==== foto ==== */
+#tentang img {
+    height: 200px; /* sama dengan width di html */
+    border-radius: 50%; /* persegi + 50% = lingkaran */
+    object-fit: cover; /* foto di potong rapi, tidak gepeng */
+    border: 3px solid var(--emas); /* bingkai menjadi warna emas */
+    display: block; /* supaya bisa ditengahkan */
+    margin: 16px auto 0; /* kiri-kanan auto = ke tengah */
+}
+/* ==== form ==== */
+input[type="text"],
+input[type="email"],
+textarea,
+select {
+    width: 100%; /* selebar kartu */
+    padding: 10px; /* ruang di dalam kolom isian */
+    margin-top: 4px; /* jarak kecil dari label */
+    border: 1px solid #3a5a96; /* garis biru sedang */
+    border-radius: 8px; /* sudut membulat */
+    background-color: var(--navy-gelap); /* latar kolomm menjadi gelap */
+    color: #ffffff; /* teks yang akan di ketik menjadi warna putih */
+}
+button {
+    background-color: var(--emas);
+    color: var(--navy-gelap); /* teks gelap di atas emas supaya kebaca */
+    font-weight: bold;
+    border: none; /* menghilangkan garis bawaan browser */
+    padding: 10px  24px;
+    border-radius: 8px;
+    cursor: pointer;  /* kursor jadi tangan saat di atas tombol */
+}
+button:hover {
+    background-color: #b8890d; /* emas menjadi lebih gelap saat di sorot */
+}
+/* ==== footer ==== */
+footer {
+    text-align: center; /* rata tengah */
+    padding: 20px;  
+    margin-top: 40px;   /* jarak dari kartu terakhir */
+    color: #9fb3d9;
+    border-top: 1px solid var(--emas); /* menambahkan garis emas tipis di atas footer */
+}
+/* scrool mulus dan scroll bar emas */
+html {
+    scroll-behavior: smooth;    /* sangat klik link nav, halamann akan meluncur halus, bukan loncar */
+    scrollbar-color: var(--emas) var(--navy-gelap); /* warna scroll-bar: batang akan berwarna emas, sementara jalur akan berwarna navy */
+}
+::selection {
+    background: var(--emas);    /* warna saat teks di-blok pakai mouse */
+    color: var(--navy-gelap)
+}
+/* header ada gradasi garis emas */
+header {
+    background: linear-gradient(135deg, var(--biru-chelsea), #06265e);
+    /* linear gradient = warna gradasi. 135deg = arah menjadi diagonal */
+    border-bottom: 4px solid var(--emas); /* menambahkan  garis emas di bawah header */
+}
+header h1 {
+    margin: 0 0 12px;
+    letter-spacing: 1px;    /* jarak antar huruf, bikin judul lebih lega */
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);  /* bayangan tipis di belakang teks */
+}
+/* garis emas yang "menyapu" di link nav */
+nav a {
+    position: relative; /* menjadi patokan posisi untuk garis bawah */
+}
+nav a::after {      /* ::after = elemen bayangan di belakang link wajib ada */
+    content: "";    
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;   /* awalnya lebar adalah 0 = tak terlihat */
+    height: 2px;
+    background: var(--emas);
+    transition: width 0.3s;     /* perubahan lebar akan berlangsung selama 0,3 detik */
+}
+nav a:hover::after {
+    width: 100%     /* saat disorot, garis akan melebar penuh */
+}
+/* kartu dan foto yang akan terangkat */
+.kartu {
+    transition: transform 0.3s, box-shadow 0.3s;    /* animasi halus untuk dua perubahan */
+}
+.kartu:hover {
+    transform: translateY(-6px); /* akan naik 6px */
+    box-shadow: 0 8px 24px rgba(219, 161, 17, 0.25);    /* akan muncul cahaya emas tipis di sekeliling */
+}
+#tentang img {
+    transition: transfrom 0.3s;
+}
+#tentang img:hover {
+    transform:scale(1.05);  /* foto akan membesar 5% saat di sorot */
+}
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;  /* akan menghilangkan garis fokus bawaan browser */
+    border-color: var(--emas); /* garis menjadi berwarna emas */
+    box-shadow: 0 0 0 3px rgba(219, 161, 17, 0.3);  /* lingkaran cahaya emas di sekeliling */
+}
+
+/* flexbox = cara menata elemen dalam satu baris atau satu kolom.
+aturaanya dipasang di induk (container), dan efeknya bakalan ke item */
+.induk {
+    display: flex; /* item sekarang akan berbaris ke samping */
+}
+/* kita coba terapkan di bagian nav dengan menggunakan flexblox */
+/* ==== FLEXBOX ==== */
+nav {
+    display: flex;  /* link-link di dalam nav akan berbaris ke samping */
+    justify-content: center;    /* rapat ke tengah sepanjang baris */
+    gap: 24px;  /* jarak antar link, gantinya margin yang tadi */
+}
+/* skill jadi chip */
+/* daftar skill kita ubah jadi label-label kecil yang berjejer dan turun baris sendiri saat layar jadi sempit */
+#skill ul {
+    display: flex;
+    flex-wrap: wrap;    /* kalau satu baris penuh, sisanya otomatis turun */
+    gap: 10px;
+    list-style: none;   /* menghilagkan bullet */
+    padding: 0; /* hilangkan indentisasi bawaan list */
+}
+#skill ul li {
+    background-color: var(--navy-gelap);
+    border: 1px solid var(--emas);
+    color: var(--emas);
+    padding: 6px 16px;
+    border-radius: 999px; /* angka sangat besar = ujung bulat penuh seperti kapsul */
+}
+/* media query =  aturann css yang cuma berlaku kalau kondisi tertentu terpenuhi (biasanya layar lebar). */
+@media (max-width: 600px) {
+    /* aturan hanya akan berlaku jika layar lebar 600px atau kurang */
+}
+/* tampilan di device handphone */
+/* gambar kaga akan meluber */
+/* ==== responsive ==== */
+img {
+    max-width: 100%;    /* gambar tidak akan lebih lebar dari induknya */
+}
+/* layout untuk hp */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;  /*ruang tepi lebih kecil di layar sempit */
+    }
+    header h1 {
+        font-size: 1.5rem;    /* judul diperkecil supaya tidak turun baris terus */
+    }
+    nav {
+        flex-wrap: wrap;    /* link nav boleh turun kalau baris tidak muat */
+        gap: 12px 20px; /* jarak baris 12, jarak kolom 20 */
+    }
+    /* tentang: dua kolom yang jadi satu kolom */
+    #tentang {
+        display: grid;
+        grid-template-columns: 1fr; /* hanya satu kolom */
+    }
+    #tentang h2 {
+        grid-column: 1;
+        order: -2;
+    }
+    #tentang p{
+        grid-column: 1;
+    }
+    #tentang img {
+        grid-column: 1;
+        grid-row: auto;
+        order: -1;     /* batalkan penempatan baris dari versi laptop */
+        margin: 0 auto 16px;    /* foto ke tengah, jarak di bawahnya */
+    }
+    /* skill : dua kolom yang akan jadi satu kolom */
+    #skill {
+        display: grid; 
+        grid-template-columns: 1fr;
+    }
+    #skill h2 {
+        grid-column: 1;
+    }
+}

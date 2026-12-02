@@ -1,0 +1,118 @@
+<!-- HTML is the structure of a web page. -->
+<!DOCTYPE html>
+<!-- memberi penjelasan kepada browser bahwa ini adalah html-->
+<html lang="id"> <!-- lang="id" artinya isi halaman itu menggunakan bahasa indonesia -->
+
+<head> <!-- head = info suatu halaman, tidak akan tampil di layar -->
+    <meta charset="UTF-8"> <!-- cahrset (UTF-8) agar huruf dan simbol tampilan nya itu benar-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- supaya halaman bisa terlihat pas di layar hp -->
+    <title>Profil saya</title> <!-- title itu akan muncul di tampilan tab browser -->
+    <link rel="stylesheet" href="pruy.css">
+    <!-- untuk menyambyngkan file css ke halaman. href = lokasi filenya. -->
+</head>
+
+<body> <!-- semua yang akan terlihat di halaman bakalan ada disini -->
+
+    <!-- === LANGKAH KE-2: HEADER +  NAV === -->
+     <header> 
+        <h1>Anjar Ishak Saputra</h1> <!-- h1: judul utama, gunakan 1 saja per halaman -->
+
+        <nav> <!-- nav: kumpulan tentang link navigasi -->
+            <a href="#tentang">Tentang</a>
+            <a href="#skill">Skill</a>
+            <a href="#kontak">Kontak</a>
+            <!-- href="" artinya lompat ke elemen yang id-nya "" -->
+        </nav>
+     </header>
+
+     <main> <!-- main = isi utama suatu halaman -->
+        <section id="tentang" class="kartu">
+            <!-- section = satu kelopompok dengan topik yang sama. 
+             id="tentang" akan dipakai oleh link <a href="#tentang"></a> di nav tadi. -->
+             <h2>Tentang saya</h2>
+             <!-- h2 = judul bagian. Urutannya h1 (judul halaman) lalu h2 (judul bagian). -->
+              <p>Halo, saya Anjar, seorang mahasiswa dengan jurusan Teknik Informatika di Universitas Pamulang yang saat ini sedang belajar web development.</p>
+<!-- p = paragraf. tiap <P> akan otomatis turun baris dan mempunyai jarak. -->
+    <p>Saya ingin menjadi <strong>frontend developer</strong>.</p>
+    <!-- strong = teks penting(tampilan tebal). Bisa di pasang di tengah kalimat. -->
+     <p>Saat ini saya sedang mendalami HTML, CSS, JavaScript, C++ dan Python. </p>
+     <p> Untuk melaih kemampuan, saya belakangan ini rutin untuk membuat berbagai proyek kecil,
+        seperti (snake game dan game menebak angka).
+     </p>
+<img src="wp.jpg" alt="foto profil" width="200">
+<!-- img = gambar. Tidak mempunyai tag penutup. 
+ src = lokasi file gambar tersebut. 
+ alt = deskripsi gambar, dibaca screen reader dan tampil kalau gambar gagal di muat.
+ width = lebar gambar dalam piksel.-->
+ </section>
+              <!-- nilai id harus sama persis dengan yang ada di href pada nav,termasuk huruf besar-kecilnya. -->
+        <section id="skill" class="kartu">
+    <h2>Skill saya</h2>
+
+    <ul>
+        <!-- ul = unordered list, daftar dengan bullet (urutan tidak penting).-->
+         <li>HTML</li>
+         <li>CSS</li>
+         <li>JAVA SCRIPT</li>
+         <li>C++</li>
+         <li>PYHTON</li>
+         <!-- li = satu item. Hanya boleh berada di dalam ul atau ol. -->
+    
+    </ul>
+       
+    <ol>
+        <!-- ol = ordered list, daftar bernomor (urutan penting). -->
+         <li>Belajar HTML</li>
+         <li>Belajar CSS</li>
+         <li>Belajar JavaScript</li>
+         <li>Mahir C++</li>
+         <li>Belajar Pyhton</li>
+    </ol>
+</section>
+<section id="kontak" class="kartu">
+    <h2>Hubungi saya</h2>
+
+    <form>
+        <!-- form = wadah semua isian dari pengunjung -->
+         <label for="nama">Nama</label><br>
+         <input type="text" id="nama" name="nama" placeholder="Nama Lengkap" required>
+         <!-- type="text" = isian satu baris
+          id = pengenal untuk dihubungkan dengan label
+          name = nama data saat dikirim (wajib ada kalau form benar-benar akan dikirim ke server)
+          placeholder = teks contoh, hilang saat di ketik 
+          required = wajib diisi, browser menolak kirim kalau kosong -->
+          <br><br>
+          <label for="email">Email</label><br>
+          <input type="email" id="email" name="email" required>
+          <!-- type="email" = browser akan ngecek bahwa harus ada tanda @ -->
+           <br><br>
+           <label for="pesan">Pesan</label><br>
+           <textarea id="pesan" name="pesan" rows="5" cols="40"></textarea>
+           <!-- textarea = isian multi-baris. punya tag penutup, bukan self-closing. -->
+            <br><br>
+            <!-- radio dan select -->
+             <p>Kamu tahu website ini dari:</p>
+             <input type="radio" id="teman" name="sumber" value="teman">
+             <label for="teman">Teman</label>
+             <input type="radio" id="medsos" name="sumber" value="medsos">
+             <label for="medsos">Media sosial</label>
+             <br><br>
+             <label for="topik">Topik:</label>
+             <select id="topik" name="topik">
+                <option value="tanya">Pertanyaan</option>
+                <option value="kerja">Tawaran kerja</option>
+             </select>
+             <br><br>
+            <button type="submit">Kirim</button>
+            <!-- type:"sybmit" = tombol yang akan mengirim form -->
+    </form>
+</section>
+</main>
+<footer>
+    <p>&copy; 2026 Anjar</p>
+    <!-- footer = bagian bawah halaman. Diletakan SETELAH </main>, masih di dalam body.
+     &copy = kode simbol hak cipta. -->
+</footer>
+<script src="script.js"></script>
+</body> 
+</html>
